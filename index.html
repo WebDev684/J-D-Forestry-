@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J&D Forestry | Professional Tree Surgery & Removal</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Rugged Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght=800;900&family=Inter:wght=300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .forest-heading { font-family: 'Cabinet Grotesk', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        /* Premium Custom Forest Theme Utilities */
+        .bg-forest-dark { background-color: #080d0a; }
+        .bg-forest-panel { background-color: #101913; border: 1px solid rgba(34, 197, 94, 0.08); }
+        .text-orange-accent { color: #ff6b35; }
+        .bg-orange-accent { background-color: #ff6b35; }
+        .border-orange-accent { border-color: #ff6b35; }
+
+        /* --- LAG FIX: Mobile Hardware Acceleration Engine --- */
+        .slider-container { 
+            position: relative; 
+            width: 100%; 
+            height: 520px; 
+            overflow: hidden; 
+            border-radius: 20px; 
+            border: 2px solid rgba(255, 107, 53, 0.3); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            touch-action: pan-y; /* Browser scroll aur slide ka conflict khatam */
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .slider-img { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-size: cover; 
+            background-position: center;
+            will-change: width; /* Browser ko pehle se heavy rendering ke liye ready rakhta hai */
+            transform: translate3d(0,0,0); /* Forces GPU Acceleration */
+            -webkit-transform: translate3d(0,0,0);
+        }
+        .slider-bar { 
+            position: absolute; 
+            top: 0; 
+            bottom: 0; 
+            width: 4px; 
+            background: #ff6b35; 
+            left: 50%; 
+            cursor: ew-resize; 
+            box-shadow: 0 0 25px #ff6b35; 
+            z-index: 30; 
+            will-change: left;
+            transform: translate3d(0,0,0);
+            -webkit-transform: translate3d(0,0,0);
+        }
+        .slider-container:hover .slider-bar { box-shadow: 0 0 40px #ff6b35; }
+        .slider-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; background: #080d0a; border: 3px solid #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ff6b35; font-size: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); z-index: 40; pointer-events: none; }
+
+        @keyframes subtlePan {
+            0% { transform: scale(1.02) translate(0, 0); }
+            50% { transform: scale(1.06) translate(-5px, 5px); }
+            100% { transform: scale(1.02) translate(0, 0); }
+        }
+        .animate-bg-pan { animation: subtlePan 25s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-forest-dark text-gray-200 antialiased selection:bg-[#ff6b35] selection:text-slate-950">
+
+    <!-- Top Emergency Ribbon Notice -->
+    <div class="bg-orange-accent text-slate-950 text-xs font-black tracking-widest uppercase py-3 px-4 text-center flex items-center justify-center gap-2 z-50 relative shadow-md">
+        <i class="fa-solid fa-triangle-exclamation animate-bounce"></i> 
+        <span>24/7 Emergency Storm Damage & Call Outs: </span>
+        <a href="tel:07304121235" class="underline hover:text-white transition-colors ml-1">07304 121235</a>
+    </div>
+
+    <!-- Navigation Header Navbar -->
+    <header class="sticky top-0 z-40 bg-[#080d0a]/90 backdrop-blur-xl border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex flex-col group">
+                <span class="text-2xl font-black tracking-tighter text-white forest-heading leading-none group-hover:text-orange-accent transition-colors">J&D FORESTRY</span>
+                <span class="text-[10px] font-bold tracking-widest uppercase text-emerald-500 mt-1">Specialist in tree removal</span>
+            </a>
+            
+            <nav class="hidden lg:flex space-x-8 text-xs font-bold tracking-wider uppercase text-gray-400">
+                <a href="#home" class="hover:text-[#ff6b35] transition-colors">Home</a>
+                <a href="#credentials" class="hover:text-[#ff6b35] transition-colors">Why Choose Us</a>
+                <a href="#services" class="hover:text-[#ff6b35] transition-colors">Our Services</a>
+                <a href="#gallery" class="hover:text-[#ff6b35] transition-colors">Before/After</a>
+                <a href="#quote" class="hover:text-[#ff6b35] transition-colors">Get Free Quote</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-3">
+                <a href="https://www.facebook.com/search/top?q=J%26D%20Forestry%20LTD" target="_blank" class="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-sm text-gray-400 hover:bg-blue-600 hover:text-white hover:scale-105 transition-all" title="Facebook Page">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/jd__forestry_ltd?igsh=OGY5dGhxaHlkZjE3" target="_blank" class="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-sm text-gray-400 hover:bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-600 hover:text-white hover:scale-105 transition-all" title="Instagram Profile">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/447304121235" target="_blank" class="w-10 h-10 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-xl flex items-center justify-center text-sm hover:bg-emerald-500 hover:text-white hover:scale-105 transition-all" title="WhatsApp Business">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="tel:07304121235" class="bg-orange-accent hover:bg-orange-600 hover:scale-105 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl transition-all shadow-lg text-xs tracking-wider uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Call Crew
+                </a>
+            </div>
+
+            <button id="menu-btn-trigger" class="lg:hidden text-white focus:outline-none p-2">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dynamic Navbar Dropdown -->
+        <div id="mobile-nav-panel" class="hidden lg:hidden bg-[#101913] border-t border-white/5 px-6 py-6 space-y-4 absolute w-full left-0 shadow-2xl">
+            <a href="#home" class="block text-gray-300 hover:text-white font-medium">Home</a>
+            <a href="#credentials" class="block text-gray-300 hover:text-white font-medium">Why Choose Us</a>
+            <a href="#services" class="block text-gray-300 hover:text-white font-medium">Our Services</a>
+            <a href="#gallery" class="block text-gray-300 hover:text-white font-medium">Before/After Operations</a>
+            <a href="#quote" class="block text-gray-300 hover:text-white font-medium">Get Free Quote</a>
+            <div class="flex gap-4 pt-2">
+                <a href="https://www.facebook.com/search/top?q=J%26D%20Forestry%20LTD" target="_blank" class="flex-1 bg-blue-700 text-white text-center py-3 rounded-xl text-sm font-semibold"><i class="fa-brands fa-facebook-f mr-2"></i>Facebook</a>
+                <a href="https://www.instagram.com/jd__forestry_ltd?igsh=OGY5dGhxaHlkZjE3" target="_blank" class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-center py-3 rounded-xl text-sm font-semibold"><i class="fa-brands fa-instagram mr-2"></i>Instagram</a>
+            </div>
+            <a href="tel:07304121235" class="block text-center bg-orange-accent text-black font-black py-4 rounded-xl text-sm tracking-wider uppercase"><i class="fa-solid fa-phone mr-2"></i>Call: 07304 121235</a>
+        </div>
+    </header>
+
+    <!-- Deep Mist Wild Forest Hero Section -->
+    <section id="home" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=90" class="w-full h-full object-cover filter brightness-[0.25] contrast-[1.15] scale-105 animate-bg-pan" alt="Deep Wilderness Logging Territory">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-transparent to-[#080d0a]/60"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center max-w-4xl py-12">
+            <span class="inline-flex items-center gap-2 text-[11px] font-black tracking-widest text-orange-accent uppercase bg-[#ff6b35]/10 px-5 py-2.5 rounded-full border border-[#ff6b35]/20 mb-8 shadow-inner">
+                <i class="fa-solid fa-shield-halved text-sm"></i> Fully Certified & Insured Industry Experts
+            </span>
+            <h1 class="forest-heading text-5xl sm:text-7xl md:text-8xl font-black text-white mb-6 tracking-tight leading-none uppercase">
+                Heavy Duty <br><span class="text-orange-accent">Tree Removal</span>
+            </h1>
+            <p class="text-base md:text-xl text-emerald-400/90 font-bold mb-4 tracking-widest uppercase">
+                J&D FORESTRY <span class="text-white/50 font-light text-sm italic lowercase block sm:inline sm:ml-2">— specialist in tree removal</span>
+            </p>
+            <p class="text-sm md:text-base text-gray-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                No tree is too large, too dangerous, or too difficult. We bring over 20 years of technical logging, commercial dismantling, and urgent storm call outs under safe control.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
+                <a href="tel:07304121235" class="w-full sm:w-auto bg-orange-accent hover:bg-orange-600 text-slate-950 font-black px-8 py-4 rounded-xl transition shadow-xl hover:shadow-orange-500/10 text-xs tracking-widest uppercase flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-phone-flip text-base group-hover:animate-wiggle"></i> Phone: 07304 121235
+                </a>
+                <a href="https://wa.me/447304121235" target="_blank" class="w-full sm:w-auto bg-[#101913] hover:bg-emerald-950/40 text-emerald-400 border border-emerald-500/20 hover:border-emerald-500 px-8 py-4 rounded-xl font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-3 transition-all shadow-xl">
+                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Crew
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credentials Grid -->
+    <section id="credentials" class="py-16 relative bg-[#050906] border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+                <div class="p-6 bg-forest-panel rounded-2xl text-center flex flex-col items-center justify-center group hover:border-[#ff6b35]/20 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#ff6b35]/10 text-orange-accent rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-xs uppercase tracking-wider">Fully Insured</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Comprehensive Protection Covered</p>
+                </div>
+                <div class="p-6 bg-forest-panel rounded-2xl text-center flex flex-col items-center justify-center group hover:border-emerald-500/20 transition-all duration-300">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-xs uppercase tracking-wider">20+ Yrs Experience</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Veteran Surgical Tree Masters</p>
+                </div>
+                <div class="p-6 bg-forest-panel rounded-2xl text-center flex flex-col items-center justify-center group hover:border-[#ff6b35]/20 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#ff6b35]/10 text-orange-accent rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-xs uppercase tracking-wider">Competitive Prices</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Premium Operations, Fair Quotes</p>
+                </div>
+                <div class="p-6 bg-forest-panel rounded-2xl text-center flex flex-col items-center justify-center group hover:border-emerald-500/20 transition-all duration-300">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-xs uppercase tracking-wider">Free No-Obligation</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Transparent Zero-Risk Estimates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
+                <div>
+                    <span class="text-xs font-black tracking-widest text-orange-accent uppercase block mb-2">Our Framework Scope</span>
+                    <h2 class="forest-heading text-4xl md:text-5xl font-black text-white leading-none uppercase">Tree Surgery Solutions</h2>
+                </div>
+                <p class="text-sm text-gray-400 max-w-md font-light leading-relaxed">
+                    We specialize in high-danger extractions, thinning, and logging for domestic gardens up to heavy contract commercial properties.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-forest-panel p-8 rounded-2xl group hover:border-emerald-500/20 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wide mb-3">Domestic Operations</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed font-light">
+                        Delicate hedge scaling, confined backyard branch trimming, stump extraction, and protecting power line or property borders from root damages.
+                    </p>
+                </div>
+                <div class="bg-forest-panel p-8 rounded-2xl group hover:border-emerald-500/20 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wide mb-3">Commercial Forestry</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed font-light">
+                        Massive land clearing operations, construction area logging, government forestry development, and long-term estate pruning configurations.
+                    </p>
+                </div>
+                <div class="bg-forest-panel p-8 rounded-2xl group hover:border-orange-500/20 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-[#ff6b35]/10 text-orange-accent rounded-xl flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wide mb-3">Emergency Call Outs</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed font-light">
+                        Available 24 hours a day, 7 days a week. Quick heavy vehicle mobilization to eliminate fallen hazardous trees blocking access roads or rooftops.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before / After Swipe Panel Module -->
+    <section id="gallery" class="py-24 bg-[#050906] border-y border-white/5">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <span class="text-xs font-black tracking-widest text-orange-accent uppercase block mb-2">Visual Proof of Work</span>
+                <h2 class="forest-heading text-3xl md:text-4xl font-black text-white uppercase">Site Metamorphosis</h2>
+                <p class="text-xs text-gray-400 mt-2 font-light">Drag the center orange dividing bar left or right to inspect the clearing precision of our crew.</p>
+            </div>
+
+            <!-- Swipe Slider Container Core Component -->
+            <div class="slider-container" id="swipeWrapper">
+                <!-- BEFORE IMAGE -->
+                <div class="slider-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=90');"></div>
+                
+                <!-- AFTER IMAGE -->
+                <div class="slider-img" id="afterImageOverlay" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=90'); width: 50%;"></div>
+                
+                <!-- Badges Labels -->
+                <span class="absolute bottom-4 left-4 bg-black/85 text-[10px] font-black tracking-widest uppercase px-3 py-2 rounded-lg border border-white/5 z-20 pointer-events-none">Before Setup</span>
+                <span class="absolute bottom-4 right-4 bg-orange-accent text-[10px] font-black text-black tracking-widest uppercase px-3 py-2 rounded-lg shadow-xl z-20 pointer-events-none">After J&D Forestry</span>
+                
+                <!-- Draggable Central Slider Bar Line -->
+                <div class="slider-bar" id="sliderBarLine">
+                    <div class="slider-button">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Capture Form -->
+    <section id="quote" class="py-24 relative overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover filter brightness-[0.12] contrast-[1.1]" alt="Forestry Timber Line Backdrop">
+            <div class="absolute inset-0 bg-gradient-to-b from-forest-dark via-transparent to-forest-dark"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 max-w-5xl grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-xs font-black tracking-widest text-orange-accent uppercase block">Zero Obligation Estimate</span>
+                <h2 class="forest-heading text-4xl md:text-5xl font-black text-white leading-tight uppercase">Let's Secure Your Property</h2>
+                <p class="text-gray-400 text-sm font-light leading-relaxed">
+                    Hazardous tree removal requires commercial expertise and insurance coverage. Fill out our booking form, and our engineering logging crew will handle everything.
+                </p>
+                <div class="pt-4 space-y-4">
+                    <a href="tel:07304121235" class="flex items-center gap-4 bg-forest-panel p-4 rounded-xl hover:border-orange-500/20 transition-all group">
+                        <div class="w-12 h-12 bg-[#ff6b35]/10 text-orange-accent rounded-xl flex items-center justify-center text-lg group-hover:scale-105 transition-transform"><i class="fa-solid fa-phone-volume"></i></div>
+                        <div>
+                            <p class="text-[9px] uppercase tracking-wider text-gray-500 font-bold">24 Hours Emergency Desk</p>
+                            <p class="text-base font-bold text-white tracking-wide">07304 121235</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="bg-[#101913]/90 border border-white/5 backdrop-blur-md p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wider border-b border-white/5 pb-3">Site Inspection Booking Brief</h3>
+                    <form id="forestryForm" onsubmit="triggerAlertSubmission(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1.5">Your Name</label>
+                                <input type="text" required class="w-full bg-forest-dark/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-orange-accent transition" placeholder="e.g. David Harrison">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1.5">Phone Number</label>
+                                <input type="tel" required class="w-full bg-forest-dark/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-orange-accent transition" placeholder="e.g. 07304 121235">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1.5">Service Classification</label>
+                            <select class="w-full bg-forest-dark/80 border border-white/10 rounded-xl px-4 py-3.5 text-gray-300 focus:outline-none focus:border-orange-accent transition">
+                                <option>Emergency Hazard Tree Dismantling</option>
+                                <option>Domestic Tree Care / Pruning Surgery</option>
+                                <option>Commercial Scale Clearance Logging</option>
+                                <option>Stump Extraction & Grinding Work</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1.5">Project Terrain Details</label>
+                            <textarea rows="3" required class="w-full bg-forest-dark/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-orange-accent transition" placeholder="Describe the tree placement, diameter, or potential property risk line factors..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-orange-accent hover:bg-orange-600 text-slate-950 font-black py-4 rounded-xl transition shadow-xl uppercase text-xs tracking-widest">
+                            Submit Free Quote Request <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Space -->
+    <footer class="bg-[#030604] border-t border-white/5 py-12 text-center">
+        <div class="container mx-auto px-6 space-y-4">
+            <h4 class="font-black forest-heading text-xl tracking-wider text-white">J&D FORESTRY</h4>
+            <div class="flex justify-center space-x-4">
+                <a href="https://www.facebook.com/search/top?q=J%26D%20Forestry%20LTD" target="_blank" class="w-9 h-9 border border-white/5 bg-white/[0.02] text-gray-500 hover:text-white transition-colors text-sm rounded-lg flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/jd__forestry_ltd?igsh=OGY5dGhxaHlkZjE3" target="_blank" class="w-9 h-9 border border-white/5 bg-white/[0.02] text-gray-500 hover:text-white transition-colors text-sm rounded-lg flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:07304121235" class="w-9 h-9 border border-white/5 bg-white/[0.02] text-gray-500 hover:text-white transition-colors text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <p class="text-xs text-gray-600 tracking-wide">&copy; 2026 J&D Forestry LTD. All Professional Tree Care Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Engine -->
+    <script>
+        // Mobile Navigation Toggle
+        const menuTrigger = document.getElementById('menu-btn-trigger');
+        const mobileNavPanel = document.getElementById('mobile-nav-panel');
+        menuTrigger.addEventListener('click', () => {
+            mobileNavPanel.classList.toggle('hidden');
+        });
+
+        // --- OPTIMIZED SLIDER LOGIC FOR ZERO LAG ---
+        const swipeWrapper = document.getElementById('swipeWrapper');
+        const afterImageOverlay = document.getElementById('afterImageOverlay');
+        const sliderBarLine = document.getElementById('sliderBarLine');
+
+        let isDragging = false;
+        let currentClientX = 0;
+        let ticking = false; // Controls frame synchronization
+
+        function updateSlider() {
+            let containerBox = swipeWrapper.getBoundingClientRect();
+            let relativePercentage = ((currentClientX - containerBox.left) / containerBox.width) * 100;
+            
+            if(relativePercentage < 0) relativePercentage = 0;
+            if(relativePercentage > 100) relativePercentage = 100;
+
+            // Direct CSS updates sync with monitor refresh rate
+            afterImageOverlay.style.width = relativePercentage + '%';
+            sliderBarLine.style.left = relativePercentage + '%';
+            
+            ticking = false;
+        }
+
+        function handleMove(clientX) {
+            currentClientX = clientX;
+            if (!ticking) {
+                // requestAnimationFrame ensures 60fps/120fps smooth performance
+                window.requestAnimationFrame(updateSlider);
+                ticking = true;
+            }
+        }
+
+        // Desktop Events
+        swipeWrapper.addEventListener('mousedown', (e) => { isDragging = true; handleMove(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        swipeWrapper.addEventListener('mousemove', (e) => { if(isDragging) handleMove(e.clientX); });
+
+        // Mobile Touch Events (Zero Latency Tracking)
+        swipeWrapper.addEventListener('touchstart', (e) => { isDragging = true; handleMove(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        swipeWrapper.addEventListener('touchmove', (e) => { 
+            if(isDragging && e.touches.length > 0) {
+                handleMove(e.touches[0].clientX);
+            }
+        }, { passive: true });
+
+        // Lead Submission Form
+        function triggerAlertSubmission(event) {
+            event.preventDefault();
+            alert("Thank you! J&D Forestry has received your operational details. Our tree surgery crew will review the terrain brief and call you back shortly.");
+            document.getElementById('forestryForm').reset();
+        }
+    </script>
+</body>
+</html>
